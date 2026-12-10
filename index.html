@@ -66,15 +66,11 @@
 
   <script>
     (function () {
-      try {
-        var saved = localStorage.getItem("dcm-persona");
-        var hash = location.hash;
-        if (hash === "#tech" || ((hash === "" || hash === "#") && saved === "tech")) {
-          location.replace(new URL("tech.html#tech", location.href).href);
-        } else if (hash === "#bio") {
-          localStorage.setItem("dcm-persona", "bio");
-        }
-      } catch (e) {}
+      if (location.hash === "#tech") {
+        location.replace(new URL("tech.html#tech", location.href).href);
+        return;
+      }
+      try { localStorage.removeItem("dcm-persona"); } catch (e) {}
     })();
   </script>
 
@@ -1158,14 +1154,9 @@
   </script>
   <script>
 (function () {
-  var savedPersona = null;
-  try { savedPersona = localStorage.getItem("dcm-persona"); } catch (e) {}
-  if (location.hash === "#tech" || ((location.hash === "" || location.hash === "#") && savedPersona === "tech")) {
+  if (location.hash === "#tech") {
     location.replace(new URL("tech.html#tech", location.href).href);
     return;
-  }
-  if (location.hash === "#bio") {
-    try { localStorage.setItem("dcm-persona", "bio"); } catch (e) {}
   }
 
   var vizEl = document.getElementById("viz");
@@ -1332,7 +1323,6 @@
   }
 
   function goPersona(next) {
-    try { localStorage.setItem("dcm-persona", next); } catch (e) {}
     var url = new URL(next === "tech" ? "tech.html" : "index.html", location.href);
     url.hash = next;
     location.assign(url.href);
@@ -1480,9 +1470,6 @@
 
   window.addEventListener("hashchange", function () {
     if (location.hash === "#tech") goPersona("tech");
-    else if (location.hash === "#bio") {
-      try { localStorage.setItem("dcm-persona", "bio"); } catch (e) {}
-    }
   });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stopViz();

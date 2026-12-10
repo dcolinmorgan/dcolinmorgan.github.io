@@ -3,15 +3,9 @@
 <head>
     <script>
       (function () {
-        try {
-          var hash = location.hash;
-          var saved = localStorage.getItem("dcm-persona");
-          if (hash === "#bio" || ((hash === "" || hash === "#") && saved === "bio")) {
-            location.replace(new URL("index.html#bio", location.href).href);
-            return;
-          }
-          localStorage.setItem("dcm-persona", "tech");
-        } catch (e) {}
+        if (location.hash === "#bio") {
+          location.replace(new URL("index.html#bio", location.href).href);
+        }
       })();
     </script>
     <meta charset="UTF-8">
@@ -1314,7 +1308,6 @@
             const arg = args.join(' ').toLowerCase();
 
             if ((cmd === 'su' && arg === 'bio') || (cmd === 'cd' && (arg === '~bio' || arg === '~/bio')) || (cmd === 'whoami' && arg === '--bio')) {
-                try { localStorage.setItem('dcm-persona', 'bio'); } catch (e) {}
                 location.assign(new URL('index.html#bio', location.href).href);
                 return;
             }
